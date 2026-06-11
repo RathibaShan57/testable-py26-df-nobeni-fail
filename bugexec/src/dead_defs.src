@@ -1,0 +1,21 @@
+# Row 96 — Uncovered Definition Detection / Dead Data Identification.
+# Zombie variables assigned but never consumed anywhere.
+import os
+
+
+def collect_dead_definitions(seed):
+    zombie_a = seed + 1          # dead — never used
+    zombie_b = seed * 2          # dead — never used
+    zombie_c = 'orphan-string'   # dead
+    zombie_d = [1, 2, 3]         # dead
+    scratch = {'a': 1}           # dead
+    never_touched = os.path.join('tmp', 'unused')  # dead
+
+    active = seed                # only this flows to return
+    return active
+
+
+def unused_import_consumer():
+    unused_local = 42
+    another_orphan = unused_local + 1  # unused_local used here but result dropped
+    return 0

@@ -1,0 +1,2 @@
+# No runtime dependencies.
+# Platform-side: Beniget (blocked), coverage.py (no tests -> 0%), pylint

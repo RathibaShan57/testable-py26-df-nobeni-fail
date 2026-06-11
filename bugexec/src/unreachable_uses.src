@@ -1,0 +1,25 @@
+# Row 106 — Unreachable Use Detection / Ghost Use Identification.
+# Uses that sit behind impossible logic — ghost definitions.
+
+
+def ghost_use_example(flag):
+    base = 10
+    if flag:
+        return base + 1
+
+    if False:                       # permanently False — dead block
+        ghost_read = base * 99      # ghost use of 'base'
+        return ghost_read
+
+    return base
+
+
+def post_return_use(value):
+    early = value + 1
+    if early > 1000:
+        return early
+
+    result = early * 2
+    return result
+    dead_use = result + 5           # unreachable — after return
+    return dead_use

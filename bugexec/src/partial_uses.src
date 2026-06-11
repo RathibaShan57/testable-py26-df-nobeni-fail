@@ -1,0 +1,27 @@
+# Row 103 — Partial Uses Coverage Detection.
+# One branch uses a definition; sibling arm leaves it uncovered.
+
+
+def apply_discount(price, has_coupon, coupon_value):
+    base = float(price)
+    final_price = base
+
+    if has_coupon:
+        final_price = base - coupon_value   # C-Use + P-Use on coupon_value here only
+    else:
+        final_price = base                  # coupon_value never touched — partial DU
+
+    stale = coupon_value                   # dead definition
+    return final_price
+
+
+def route_event(event_type, payload):
+    routed = None
+    if event_type == 'create':
+        routed = payload.get('id')
+    elif event_type == 'update':
+        routed = payload.get('revision')
+    else:
+        routed = None
+    ghost = payload.get('meta')            # ghost — result never used
+    return routed

@@ -1,0 +1,37 @@
+# Row 97 — Edge Case Handling / Null and Boundary Flow Analysis.
+# Definitions flow to uses at boundary conditions; no tests exercise them.
+
+
+def normalize_amount(value):
+    if value is None:
+        safe = 0
+    else:
+        safe = float(value)
+
+    if safe < 0:
+        safe = 0
+    if safe > 1000000:
+        safe = 1000000
+
+    empty_guard = safe
+    if empty_guard == 0:
+        marker = 'zero-boundary'
+    else:
+        marker = 'non-zero'
+
+    unused_boundary_tag = marker       # dead definition
+    return safe
+
+
+def merge_optional(left, right):
+    if left is None and right is None:
+        fallback = []
+    elif left is None:
+        fallback = right
+    elif right is None:
+        fallback = left
+    else:
+        fallback = left + right
+
+    orphan_len = len(fallback) if fallback else 0   # orphan_len never used
+    return fallback

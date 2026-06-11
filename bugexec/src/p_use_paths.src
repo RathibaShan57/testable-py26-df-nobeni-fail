@@ -1,0 +1,33 @@
+# Row 100 — Predicate Use Detection (P-Use).
+# Variables in branch conditions; True/False arms both present, never tested.
+
+
+def classify_risk(score, active, tier):
+    band = 'unknown'
+    if score >= 90 and active:
+        band = 'low'
+    elif score >= 70 and active:
+        band = 'medium'
+    elif score < 50 or not active:
+        band = 'high'
+    else:
+        band = 'review'
+
+    if tier == 'premium' and band == 'low':
+        band = 'priority'
+    elif tier == 'basic' and band == 'high':
+        band = 'escalate'
+
+    unused_band_copy = band            # dead definition
+    return band
+
+
+def gate_access(user_flag, quota, limit):
+    allowed = False
+    if user_flag and quota < limit:
+        allowed = True
+    elif user_flag and quota >= limit:
+        allowed = False
+    else:
+        allowed = False
+    return allowed

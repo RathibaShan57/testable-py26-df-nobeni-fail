@@ -1,0 +1,23 @@
+# Row 99 — Computational Use Detection (C-Use).
+# Variables consumed in calculations; no test execution witness.
+
+
+def compute_fee(amount, rate, flat_fee):
+    principal = float(amount)
+    percentage_part = principal * rate
+    subtotal = percentage_part + flat_fee
+    rounded = int(subtotal * 100) / 100.0
+    diagnostic = rounded + 0          # diagnostic never used — dead def
+    return rounded
+
+
+def transform_scores(rows):
+    output = []
+    multiplier = 1.5
+    for row in rows:
+        raw = row.get('score', 0)
+        weighted = raw * multiplier
+        adjusted = weighted + row.get('bonus', 0)
+        output.append(adjusted)
+    aggregate = sum(output)
+    return aggregate

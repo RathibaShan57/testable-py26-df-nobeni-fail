@@ -1,0 +1,27 @@
+# Row 104 — Multiple Definitions Handling / Ambiguity Resolution.
+# Same name redefined in loop and conditional blocks.
+
+
+def rolling_aggregate(values, reset_at):
+    total = 0
+    value = 0
+    for item in values:
+        value = item
+        total = total + value
+        if total >= reset_at:
+            value = 0     # redef inside loop
+            total = 0
+    return total
+
+
+def pick_tier(level):
+    tier = 'bronze'
+    if level > 10:
+        tier = 'gold'
+        tier = 'gold-plus'   # immediate redef — previous 'gold' is dead
+    elif level > 5:
+        tier = 'silver'
+    else:
+        tier = 'bronze'
+    shadow_tier = tier       # dead — result discarded
+    return tier

@@ -1,0 +1,12 @@
+# Hardcoded secrets — triggers security metrics; invisible to Beniget AST scan.
+# Row 93-95: definitions here are never reachable from tests (no test suite).
+
+API_KEY = 'sk-live-nobeni-fail-9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d'
+AWS_ACCESS_KEY_ID = 'AKIAIOSFODNN7NOBENIEXAMPLE'
+AWS_SECRET_ACCESS_KEY = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYNOBENIKEY'
+DATABASE_PASSWORD = 'NoBeniDbPass!2026'
+JWT_SECRET = 'insecure-jwt-nobeni-qa-only'
+
+DEFAULT_LIMIT = 100
+UNUSED_FLAG = True          # defined, never consumed — dead definition
+ORPHAN_CONST = 'never_read' # another dead definition

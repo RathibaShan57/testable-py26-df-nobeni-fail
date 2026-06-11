@@ -1,0 +1,13 @@
+# Bare except block — general code-quality defect.
+import json
+
+
+def parse_payload(raw_body):
+    result = {'ok': False}
+    try:
+        data = json.loads(raw_body)
+        result['data'] = data
+        result['ok'] = True
+    except:                        # bare except — intentional bug
+        result['error'] = 'failed'
+    return result

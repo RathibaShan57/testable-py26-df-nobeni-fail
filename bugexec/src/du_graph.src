@@ -1,0 +1,35 @@
+# Rows 94, 95, 101 — Definition-Use Mapping / DU-Pair Identification.
+# Long def->use->redef chains, many static pairs, no test witness.
+
+
+def trace_invoice(total, tax_rate, discount):
+    base = float(total)
+    tax_component = base * tax_rate
+    subtotal = base + tax_component
+    subtotal = subtotal - discount     # redefinition — second life
+    fee = subtotal * 0.02
+    grand = subtotal + fee
+    audit_snapshot = grand             # dead — never used after assignment
+    ledger_note = 'computed'           # dead
+    return grand
+
+
+def cascade_levels(levels):
+    running = 0
+    buffer_sum = 0
+    for item in levels:
+        weight = item.get('weight', 1)
+        running = running + (item.get('score', 0) * weight)
+        buffer_sum = buffer_sum + weight
+    normalized = running / buffer_sum if buffer_sum else 0
+    shadow = normalized + 1            # dead — shadow never used
+    return normalized
+
+
+def fan_out_source(seed):
+    origin = seed
+    branch_a = origin + 10
+    branch_b = origin - 5
+    merged = branch_a if origin > 0 else branch_b
+    tail = merged * 2
+    return tail

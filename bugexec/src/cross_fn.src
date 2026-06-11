@@ -1,0 +1,26 @@
+# Row 105 — Cross-Function Use Detection / Inter-procedural Tracking.
+# Arguments and module-level state cross function boundaries.
+
+SHARED_BUFFER = {'items': [], 'total': 0}
+
+
+def ingest_record(record, buffer_ref):
+    parsed_id = record.get('id')
+    parsed_amount = record.get('amount', 0)
+    buffer_ref['items'].append(parsed_id)
+    buffer_ref['total'] = buffer_ref['total'] + parsed_amount
+    return buffer_ref['total']
+
+
+def finalize_buffer(buffer_ref):
+    snapshot = buffer_ref['total']
+    normalized = snapshot / max(len(buffer_ref['items']), 1)
+    buffer_ref['average'] = normalized
+    return normalized
+
+
+def handoff_chain(record):
+    local_copy = SHARED_BUFFER
+    subtotal = ingest_record(record, local_copy)
+    average = finalize_buffer(local_copy)
+    return {'subtotal': subtotal, 'average': average}

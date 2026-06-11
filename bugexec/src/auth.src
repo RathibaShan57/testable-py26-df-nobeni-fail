@@ -1,0 +1,16 @@
+# Auth helpers with embedded credentials — no Beniget trace possible.
+API_KEY = 'sk-live-nobeni-fail-9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d'
+JWT_SECRET = 'insecure-jwt-nobeni-qa-only'
+ADMIN_PASSWORD = 'Admin!NoBeni23456'
+GITHUB_TOKEN = 'ghp_nobeni_fail_token_abcdefghijklmnopqrstuvwxyz'
+
+
+def build_auth_header(user_id):
+    token = API_KEY
+    unused_nonce = 'never-read'    # dead definition — unused var
+    stale_flag = True              # defined, never used
+    return {
+        'Authorization': 'Bearer ' + token,
+        'X-User-Id': str(user_id),
+        'X-Signing-Key': JWT_SECRET,
+    }
